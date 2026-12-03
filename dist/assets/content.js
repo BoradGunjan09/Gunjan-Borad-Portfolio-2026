@@ -8,15 +8,18 @@
 
 export const projects = [
   {
-    id: 'cizaro',
-    title: 'CIZARO',
-    category: 'AI-Powered Business OS',
-    description: 'A modern business management ecosystem designed to simplify operations through intelligent tools and connected solutions.',
-    role: 'Website UI design and responsive implementation',
-    contributions: ['Website UI design', 'Landing page design', 'Responsive layout development', 'HTML / CSS implementation', 'WordPress & ACF integration'],
-    tags: ['HTML', 'CSS', 'WordPress', 'ACF'],
-    tone: '#c5ff41',
-    imageAlt: 'Dark business analytics dashboard concept with a lime line chart and teal bar graphs',
+    id: 'saawahi',
+    title: 'Saawahi IT Solution',
+    category: 'Software Development Company Website',
+    description: 'A company website presenting Saawahi IT Solution’s software development services, including Angular development.',
+    role: 'Responsive website design and WordPress implementation',
+    contributions: ['Website UI design', 'Responsive service-page layouts', 'Frontend styling with Bootstrap and SCSS', 'WordPress development', 'Content integration with Advanced Custom Fields (ACF)'],
+    tags: ['Bootstrap', 'SCSS', 'WordPress', 'ACF'],
+    tone: '#b4caff',
+    imageAlt: 'Saawahi IT Solution’s Angular development services page displayed on a hand-held laptop',
+    imageCaption: 'Website preview',
+    imageHeight: 591,
+    credit: '',
     url: '',
   },
   {
