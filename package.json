@@ -1,0 +1,21 @@
+{
+  "name": "interform-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "build": "tailwindcss -i ./tailwind.css -o ./dist/assets/utilities.css --minify && node vendor.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "esbuild": "0.25.0"
+  },
+  "dependencies": {
+    "gsap": "3.12.7",
+    "lenis": "1.1.20",
+    "lucide": "0.468.0",
+    "split-type": "0.3.4",
+    "three": "0.173.0"
+  }
+}
