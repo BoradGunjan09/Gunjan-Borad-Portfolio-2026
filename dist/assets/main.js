@@ -79,8 +79,8 @@ for (const [index, project] of projects.entries()) {
   card.setAttribute('data-reveal', '');
   card.innerHTML = `
     <figure class="project-art">
-      <img class="project-image" src="assets/${project.id}-600.jpg" srcset="assets/${project.id}-600.jpg 600w, assets/${project.id}-1050.jpg 1050w" sizes="(max-width: 760px) 90vw, 48vw" width="1050" height="700" loading="lazy" decoding="async" alt="">
-      <figcaption>Illustrative mockup</figcaption>
+      <img class="project-image" src="assets/${project.id}-600.jpg" srcset="assets/${project.id}-600.jpg 600w, assets/${project.id}-1050.jpg 1050w" sizes="(max-width: 760px) 90vw, 48vw" width="1050" height="${project.imageHeight ?? 700}" loading="lazy" decoding="async" alt="">
+      <figcaption></figcaption>
     </figure>
     <div class="project-body">
       <p class="project-index"><b>${number}</b><span></span></p>
@@ -90,7 +90,13 @@ for (const [index, project] of projects.entries()) {
       <ul class="tags flex flex-wrap"></ul>
       ${projectAction}
     </div>`;
-  card.querySelector('img').alt = project.imageAlt;
+  const art = card.querySelector('.project-art');
+  art.querySelector('img').alt = project.imageAlt;
+  art.querySelector('figcaption').textContent = project.imageCaption ?? 'Illustrative mockup';
+  if (project.imageHeight) {
+    art.style.aspectRatio = '1050 / ' + project.imageHeight;
+    art.style.minHeight = '0';
+  }
   card.querySelector('.project-index span').textContent = project.category;
   card.querySelector('.project-title').textContent = project.title;
   card.querySelector('.project-description').textContent = project.description;
