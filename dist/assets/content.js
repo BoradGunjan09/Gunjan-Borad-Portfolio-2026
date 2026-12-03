@@ -41,8 +41,8 @@ export const projects = [
     tags: ['WordPress', 'Bootstrap', 'SCSS', 'ACF'],
     tone: '#aebeff',
     imageAlt: 'ClassCare school management homepage displayed on a laptop over a dark grid',
-    imageCaption: 'Website preview',
-    imageHeight: 932,
+    imageCaption: 'Enhanced mockup',
+    imageHeight: 931,
     url: '',
   },
   {
