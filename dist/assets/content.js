@@ -55,4 +55,17 @@ export const projects = [
     imageAlt: 'Colorful children’s education homepage concept with playfully arranged illustrations',
     url: '',
   },
+  {
+    id: 'bitint',
+    title: 'Bitint',
+    category: 'Blockchain Intelligence',
+    description: 'A website introducing Bitint’s blockchain intelligence platform for investigating wallet activity and tracing transactions.',
+    role: 'Website design and frontend development',
+    contributions: ['Website UI design', 'Frontend implementation with Next.js', 'Interface styling with Tailwind CSS'],
+    tags: ['Web Design', 'Next.js', 'Tailwind CSS'],
+    tone: '#b9abff',
+    imageAlt: 'Illustrative Bitint project cover showing a cyan and violet blockchain network on a dark investigation interface',
+    credit: '',
+    url: '',
+  },
 ];

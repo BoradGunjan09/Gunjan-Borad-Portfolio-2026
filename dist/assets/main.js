@@ -118,6 +118,9 @@ function openProject(project) {
   dialog.querySelector('#dialog-description').textContent = project.description;
   fillList(dialog.querySelector('#dialog-roles'), project.contributions);
   fillList(dialog.querySelector('#dialog-tags'), project.tags);
+  const note = dialog.querySelector('.dialog-note');
+  note.textContent = project.credit ?? 'Professional work completed as part of my company team.';
+  note.hidden = !note.textContent;
   dialog.showModal();
 }
 dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
