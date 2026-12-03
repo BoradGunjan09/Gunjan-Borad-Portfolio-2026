@@ -1,5 +1,6 @@
 ﻿import { identity, projects } from './content.js';
 
+const siteHeader = document.querySelector('.site-header');
 const navToggle = document.querySelector('.menu-toggle');
 const navMenu = document.querySelector('#nav-menu');
 const navLinks = [...navMenu.querySelectorAll('a[href^="#"]')];
@@ -27,6 +28,7 @@ const sections = navLinks.map((link) => document.querySelector(link.hash));
 let navFrame = 0;
 function updateActiveLink() {
   navFrame = 0;
+  siteHeader.classList.toggle('is-scrolled', scrollY > 16);
   const anchor = Math.min(innerHeight * .34, 240);
   let active = sections[0];
   for (const section of sections) {
