@@ -7,6 +7,26 @@ const navLinks = [...navMenu.querySelectorAll('a[href^="#"]')];
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(pointer: fine)');
 
+const roleStrip = document.querySelector('.role-strip');
+const roleTrack = roleStrip.querySelector('.role-track');
+const rolePause = roleStrip.querySelector('.role-pause');
+const repeatedRoles = roleTrack.firstElementChild.cloneNode(true);
+repeatedRoles.setAttribute('aria-hidden', 'true');
+roleTrack.append(repeatedRoles);
+
+function syncRoleMotion() {
+  const animate = !motionPreference.matches;
+  roleStrip.classList.toggle('is-animated', animate);
+  rolePause.hidden = !animate;
+  repeatedRoles.hidden = !animate;
+}
+rolePause.addEventListener('click', () => {
+  const paused = roleStrip.classList.toggle('is-paused');
+  rolePause.setAttribute('aria-label', paused ? 'Play role animation' : 'Pause role animation');
+});
+motionPreference.addEventListener('change', syncRoleMotion);
+syncRoleMotion();
+
 function setMenu(open) {
   navToggle.setAttribute('aria-expanded', String(open));
   navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
