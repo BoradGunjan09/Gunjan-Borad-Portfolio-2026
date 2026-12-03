@@ -74,12 +74,14 @@ for (const [index, project] of projects.entries()) {
   const projectAction = project.url
     ? '<a class="button button-outline project-button magnetic" target="_blank" rel="noopener noreferrer">View Project <i data-lucide="move-up-right"></i></a>'
     : '<button class="button button-outline project-button magnetic" type="button" aria-haspopup="dialog">View Project <i data-lucide="move-up-right"></i></button>';
+  const imageWidth = project.imageWidth ?? 1050;
+  const imageHeight = project.imageHeight ?? 700;
   card.className = 'project';
   card.style.setProperty('--tone', project.tone);
   card.setAttribute('data-reveal', '');
   card.innerHTML = `
     <figure class="project-art">
-      <img class="project-image" src="assets/${project.id}-600.jpg" srcset="assets/${project.id}-600.jpg 600w, assets/${project.id}-1050.jpg 1050w" sizes="(max-width: 760px) 90vw, 48vw" width="1050" height="${project.imageHeight ?? 700}" loading="lazy" decoding="async" alt="">
+      <img class="project-image" width="${imageWidth}" height="${imageHeight}" loading="lazy" decoding="async" alt="">
       <figcaption></figcaption>
     </figure>
     <div class="project-body">
@@ -91,10 +93,18 @@ for (const [index, project] of projects.entries()) {
       ${projectAction}
     </div>`;
   const art = card.querySelector('.project-art');
-  art.querySelector('img').alt = project.imageAlt;
+  const image = art.querySelector('img');
+  image.alt = project.imageAlt;
+  if (project.imageFile) {
+    image.src = 'assets/' + project.imageFile;
+  } else {
+    image.sizes = '(max-width: 760px) 90vw, 48vw';
+    image.srcset = `assets/${project.id}-600.jpg 600w, assets/${project.id}-1050.jpg 1050w`;
+    image.src = `assets/${project.id}-600.jpg`;
+  }
   art.querySelector('figcaption').textContent = project.imageCaption ?? 'Illustrative mockup';
   if (project.imageHeight) {
-    art.style.aspectRatio = '1050 / ' + project.imageHeight;
+    art.style.aspectRatio = imageWidth + ' / ' + imageHeight;
     art.style.minHeight = '0';
   }
   card.querySelector('.project-index span').textContent = project.category;
