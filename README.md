@@ -4,7 +4,7 @@ The deployable static site is in `dist/`. Interform is the working identity.
 
 ## Run locally
 
-Use Node.js 22 or later. Run `npm ci` and `npm run build` to regenerate Tailwind CSS and bundle the frontend libraries. Run `npm run dev` and open the URL printed in the terminal. The existing `dist/` output can also be served directly without rebuilding.
+Use Node.js 22 or later. Run `npm ci` and `npm run build` to regenerate Tailwind CSS and bundle the frontend libraries. Run `npm run dev` and open the URL printed in the terminal. The existing `dist/` output can also be served directly without rebuilding. Open the HTTP preview so the browser can load the JavaScript modules used for the project cards and motion.
 
 ## Personalize
 

@@ -167,12 +167,14 @@ async function syncMotion() {
   for (const cleanup of motionCleanups) cleanup();
   motionCleanups = [];
   if (motionPreference.matches) return;
-  const mounts = await Promise.allSettled([import('./motion.js'), import('./scene.js')]);
-  if (version !== motionVersion) return;
-  for (const result of mounts) {
-    if (result.status === 'fulfilled') motionCleanups.push(result.value.mount(finePointer.matches));
-    else console.warn('An optional motion module did not load.', result.reason);
-  }
+  await Promise.allSettled([import('./motion.js'), import('./scene.js')].map(async (loadModule) => {
+    try {
+      const { mount } = await loadModule;
+      if (version === motionVersion) motionCleanups.push(mount(finePointer.matches));
+    } catch (error) {
+      console.warn('An optional motion module did not start.', error);
+    }
+  }));
 }
 motionPreference.addEventListener('change', syncMotion);
 finePointer.addEventListener('change', syncMotion);

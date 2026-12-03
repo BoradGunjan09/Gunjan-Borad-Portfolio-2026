@@ -67,7 +67,7 @@ function createScene(host, hero, usePointer) {
     if (!mode) return;
     object.visible = active;
     mode.setAttribute('aria-pressed', String(active));
-    mode.querySelector('small').textContent = active ? 'Return to artwork' : 'Explore in 3D';
+    mode.querySelector('small').textContent = active ? 'Return to artwork' : 'Switch to live 3D';
     stage.classList.toggle('is-live', active);
   }
   if (mode) {

@@ -197,7 +197,18 @@ section[id] { scroll-margin-top: 90px; }
 .visual-toggle { text-align: left; color: var(--text); }
 .visual-toggle[hidden] { display: none; }
 .visual-toggle:hover { border-color: var(--lime); }
-.hero-stage img { transition: opacity .35s ease; }
+.hero-stage img {
+  transition: opacity .35s ease;
+  animation: hero-drift 5.5s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+  from { transform: translate3d(-.8%, 1.7%, 0) rotate(-3deg) scale(.98); }
+  to { transform: translate3d(.9%, -1.6%, 0) rotate(2deg) scale(1.045); }
+}
+.hero-stage.is-live img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage img { animation: none; }
+}
 .hero-stage.is-live img { opacity: .07; }
 .hero-line .char { display: inline-block; }
 html:has(.project-dialog[open]) { overflow: hidden; }
