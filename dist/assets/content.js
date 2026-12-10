@@ -1,9 +1,9 @@
 ﻿export const identity = {
-  brand: 'Interform',
-  email: '',
-  linkedin: '',
-  github: '',
-  resume: '',
+  brand: 'Gunjan Borad',
+  email: 'boradgunjan9@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/gunjan-borad-a9b660212/',
+  github: 'https://github.com/BoradGunjan09',
+  resume: 'assets/Gunjan_Borad_Resume.pdf',
 };
 
 export const projects = [
@@ -41,16 +41,17 @@ export const projects = [
   },
   {
     id: 'classcare',
-    title: 'ClassCare',
-    category: 'Education Management Platform',
-    description: 'An education management platform designed to simplify academic administration and digital learning workflows.',
+    title: 'School Management Software',
+    category: 'School ERP Software & Website',
+    description: 'A school management ERP software and website designed to simplify academic administration, student records and digital learning workflows.',
     role: 'Dashboard UI design and component styling',
     contributions: ['Dashboard UI design', 'Component UI improvements', 'Responsive layouts', 'WordPress development with Advanced Custom Fields', 'Frontend styling with Bootstrap and SCSS'],
     tags: ['WordPress', 'Bootstrap', 'SCSS', 'ACF'],
     tone: '#aebeff',
-    imageAlt: 'ClassCare school management homepage displayed on a laptop over a dark grid',
+    imageAlt: 'School management ERP software and website homepage displayed on a laptop over a dark grid',
     imageCaption: 'Enhanced mockup',
     imageHeight: 931,
+    imageFit: 'contain',
     url: '',
   },
   {

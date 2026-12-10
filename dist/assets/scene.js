@@ -44,7 +44,7 @@ function createScene(host, hero, usePointer) {
   const controls = new AbortController();
   const options = { passive: true, signal: controls.signal };
   const target = { x: 0, y: 0 };
-  const area = hero ? document.querySelector('.hero-inner') : document.querySelector('.contact');
+  const area = hero ? host.closest('section') : document.querySelector('.contact');
   const stage = hero ? host.parentElement : null;
   if (usePointer) {
     area.addEventListener('pointermove', (event) => {

@@ -12,15 +12,16 @@ const modules = {
       WebGLRenderer, Scene, PerspectiveCamera, Group, TorusKnotGeometry, LineSegments,
       LineBasicMaterial, WireframeGeometry, IcosahedronGeometry, BufferGeometry,
       Float32BufferAttribute, PointsMaterial, Points, MathUtils,
+      Mesh, ShaderMaterial, Vector3, AdditiveBlending, DoubleSide,
     } from 'three';
   `,
   'vendor-icons': `
     import { createIcons, ArrowDown, ArrowUp, Blocks, Box, CodeXml, Download, Figma, Github,
-      Linkedin, Mail, Menu, MoveUpRight, Orbit, PanelsTopLeft, Smartphone } from 'lucide';
+      Linkedin, Mail, Menu, MoveUpRight, Orbit, PanelsTopLeft, Send, Smartphone } from 'lucide';
     export function hydrateIcons() {
       createIcons({
         icons: { ArrowDown, ArrowUp, Blocks, Box, CodeXml, Download, Figma, Github,
-          Linkedin, Mail, Menu, MoveUpRight, Orbit, PanelsTopLeft, Smartphone },
+          Linkedin, Mail, Menu, MoveUpRight, Orbit, PanelsTopLeft, Send, Smartphone },
         attrs: { 'aria-hidden': 'true' },
       });
     }

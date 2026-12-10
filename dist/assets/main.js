@@ -102,11 +102,12 @@ for (const [index, project] of projects.entries()) {
     image.srcset = `assets/${project.id}-600.jpg 600w, assets/${project.id}-1050.jpg 1050w`;
     image.src = `assets/${project.id}-600.jpg`;
   }
-  art.querySelector('figcaption').textContent = project.imageCaption ?? 'Illustrative mockup';
-  if (project.imageHeight) {
-    art.style.aspectRatio = imageWidth + ' / ' + imageHeight;
-    art.style.minHeight = '0';
+  if (project.imageFit === 'contain') {
+    const backdrop = project.imageFile ? 'assets/' + project.imageFile : 'assets/' + project.id + '-600.jpg';
+    art.classList.add('is-contained');
+    art.style.setProperty('--art-src', 'url("' + new URL(backdrop, document.baseURI).href + '")');
   }
+  art.querySelector('figcaption').textContent = project.imageCaption ?? 'Illustrative mockup';
   card.querySelector('.project-index span').textContent = project.category;
   card.querySelector('.project-title').textContent = project.title;
   card.querySelector('.project-description').textContent = project.description;
@@ -156,47 +157,102 @@ for (const element of document.querySelectorAll('[data-identity="brand"]')) {
 for (const link of document.querySelectorAll('[data-contact]')) {
   const type = link.dataset.contact;
   const value = identity[type];
-  if (value) link.href = type === 'email' ? 'mailto:' + value : value;
+  if (value) {
+    link.href = type === 'email' ? 'mailto:' + value : value;
+    if (/^https?:/.test(value)) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+  }
   else {
     link.setAttribute('role', 'link');
     link.setAttribute('aria-disabled', 'true');
   }
 }
+
+const heroPortrait = document.querySelector('.hero-portrait');
+if (heroPortrait) {
+  heroPortrait.addEventListener('pointermove', (event) => {
+    const box = heroPortrait.getBoundingClientRect();
+    heroPortrait.style.setProperty('--mx', ((event.clientX - box.left) / box.width * 100).toFixed(1) + '%');
+    heroPortrait.style.setProperty('--my', ((event.clientY - box.top) / box.height * 100).toFixed(1) + '%');
+  }, { passive: true });
+}
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 const form = document.querySelector('.contact-form');
 const formStatus = form.querySelector('.form-status');
+const formButton = form.querySelector('button[type="submit"]');
 const contactNote = document.querySelector('#contact-note');
 if (['email', 'linkedin', 'github', 'resume'].some((type) => !identity[type])) {
   contactNote.textContent = 'Personal links and résumé are pending.';
 }
-if (!identity.email) {
-  formStatus.textContent = 'You can copy your message while the contact address is pending.';
-  form.querySelector('button span').textContent = 'Copy Message';
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const fieldRules = {
+  name: (value) => !value ? 'Please enter your name.'
+    : value.length < 2 ? 'Name must be at least 2 characters.'
+    : /^[\p{L}\s.'-]+$/u.test(value) ? '' : 'Name can only contain letters, spaces and . \' -',
+  email: (value) => !value ? 'Please enter your email address.'
+    : emailPattern.test(value) ? '' : 'Please enter a valid email, like name@example.com.',
+  message: (value) => !value ? 'Please write a message.'
+    : value.length < 10 ? `Message is too short (${value.length}/10 characters).` : '',
+};
+function validateField(field) {
+  const error = fieldRules[field.name](field.value.trim());
+  const wrap = field.closest('.field');
+  wrap.querySelector('.field-error').textContent = error;
+  wrap.classList.toggle('is-invalid', Boolean(error));
+  wrap.classList.toggle('is-valid', !error);
+  field.setAttribute('aria-invalid', error ? 'true' : 'false');
+  return !error;
+}
+for (const name of Object.keys(fieldRules)) {
+  const field = form.elements.namedItem(name);
+  field.addEventListener('blur', () => { if (field.value.trim()) validateField(field); });
+  field.addEventListener('input', () => { if (field.closest('.field').classList.contains('is-invalid')) validateField(field); });
+}
+function setStatus(text, state = '') {
+  formStatus.textContent = text;
+  formStatus.dataset.state = state;
 }
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const data = new FormData(form);
-  const name = data.get('name').trim();
-  const message = data.get('message').trim();
-  if (!name || !message) {
-    formStatus.textContent = 'Please enter your name and a message.';
-    form.elements.namedItem(name ? 'message' : 'name').focus();
+  const fields = Object.keys(fieldRules).map((name) => form.elements.namedItem(name));
+  const results = fields.map(validateField);
+  if (results.includes(false)) {
+    fields[results.indexOf(false)].focus();
+    setStatus('Please fix the highlighted fields.', 'error');
     return;
   }
-  const body = `Name: ${name}\nEmail: ${data.get('email')}\n\n${message}`;
-  if (identity.email) {
-    const subject = encodeURIComponent('Portfolio inquiry from ' + name);
-    window.location.href = `mailto:${identity.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
-    formStatus.textContent = 'Your email app can open the draft. Review it before sending.';
-    return;
-  }
+  if (form.elements.namedItem('_honey').value) return;
+  const [name, email, message] = fields.map((field) => field.value.trim());
+  const label = formButton.querySelector('span');
+  formButton.disabled = true;
+  label.textContent = 'Sending…';
+  setStatus('');
   try {
-    await navigator.clipboard.writeText(body);
-    formStatus.textContent = 'Message copied to your clipboard.';
+    const response = await fetch('https://formsubmit.co/ajax/' + identity.email, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name, email, message,
+        _subject: 'New portfolio inquiry from ' + name,
+        _replyto: email,
+        _template: 'table',
+        _captcha: 'false',
+      }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || String(result.success) === 'false') throw new Error(result.message || 'Send failed');
+    form.reset();
+    for (const wrap of form.querySelectorAll('.field')) wrap.classList.remove('is-valid', 'is-invalid');
+    setStatus(`Thanks ${name}! Your message has been sent — I’ll reply to ${email} soon.`, 'success');
   } catch {
-    form.elements.namedItem('message').select();
-    formStatus.textContent = 'Clipboard access is unavailable. Copy the selected message manually.';
+    const subject = encodeURIComponent('Portfolio inquiry from ' + name);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    formStatus.dataset.state = 'error';
+    formStatus.replaceChildren('Message could not be sent right now. ',
+      Object.assign(document.createElement('a'), { href: `mailto:${identity.email}?subject=${subject}&body=${body}`, textContent: 'Email me directly instead.' }));
+  } finally {
+    formButton.disabled = false;
+    label.textContent = 'Send Message';
   }
 });
 
@@ -208,7 +264,7 @@ async function syncMotion() {
   for (const cleanup of motionCleanups) cleanup();
   motionCleanups = [];
   if (motionPreference.matches) return;
-  await Promise.allSettled([import('./motion.js'), import('./scene.js')].map(async (loadModule) => {
+  await Promise.allSettled([import('./motion.js'), import('./scene.js'), import('./vectors.js')].map(async (loadModule) => {
     try {
       const { mount } = await loadModule;
       if (version === motionVersion) motionCleanups.push(mount(finePointer.matches));

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090d">
-  <meta name="description" content="Web designer and frontend developer with 3.5+ years of experience in responsive interfaces, WordPress and creative web development.">
+  <meta name="description" content="Web designer and frontend developer with 3+ years of experience in responsive interfaces, WordPress and creative web development.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Interform — Web Design & Frontend">
+  <meta property="og:title" content="Gunjan Borad — Web Design & Frontend">
   <meta property="og:description" content="Selected professional work in web design, responsive frontend development and WordPress.">
   <meta property="og:image" content="assets/wireform-1100.jpg">
-  <title>Interform — Web Design & Frontend</title>
+  <title>Gunjan Borad — Web Design & Frontend</title>
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav-shell wrap" aria-label="Main navigation">
-      <a class="brand inline-flex items-center" href="#home" aria-label="Interform home"><span class="brand-mark" aria-hidden="true"></span><span data-identity="brand">INTERFORM<span class="accent">.</span></span></a>
+      <a class="brand inline-flex items-center" href="#home" aria-label="Gunjan Borad home"><span class="brand-mark" aria-hidden="true"></span><span data-identity="brand">GUNJAN BORAD<span class="accent">.</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i data-lucide="menu"></i><span class="menu-fallback" aria-hidden="true">☰</span></button>
       <div class="nav-menu flex items-center" id="nav-menu">
         <a href="#home" aria-current="location">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a class="nav-contact" href="#contact">Contact <i data-lucide="move-up-right"></i></a>
@@ -32,15 +32,20 @@
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-noise" aria-hidden="true"></div>
+      <div class="hero-portrait-glow" aria-hidden="true"></div>
+      <div class="hero-portrait" aria-hidden="true"></div>
+      <div class="hero-avatar" aria-hidden="true"><span class="hero-avatar-face"></span><span class="hero-avatar-dot"></span></div>
       <div class="wrap hero-inner">
-        <figure class="hero-visual" aria-label="Abstract electric-lime wireframe sculpture">
-          <div class="hero-stage">
-            <img src="assets/wireform-700.jpg" srcset="assets/wireform-700.jpg 700w, assets/wireform-1100.jpg 1100w" sizes="(max-width: 420px) 80vw, (max-width: 760px) 375px, (max-width: 1320px) 50vw, 660px" width="1100" height="1100" alt="" fetchpriority="high">
-            <div class="hero-canvas" aria-hidden="true"></div>
+        <div class="hero-figure" aria-hidden="true">
+          <span class="hero-arch-ring"></span>
+          <div class="hero-arch"><img src="assets/hero-portrait.jpg" width="520" height="1156" alt="" fetchpriority="high"></div>
+          <div class="hero-badge">
+            <svg viewBox="0 0 120 120"><defs><path id="badge-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#badge-circle" textLength="286" lengthAdjust="spacing">WEB DESIGNER • FRONTEND DEVELOPER • </textPath></text></svg>
+            <span class="hero-badge-core"><i data-lucide="move-up-right"></i></span>
           </div>
-          <button class="visual-panel visual-toggle" type="button" aria-pressed="false" hidden><span class="panel-icon" aria-hidden="true"><i data-lucide="box"></i></span><span><strong>Wireframe study</strong><small>Switch to live 3D</small></span></button>
-          <span class="visual-cross" aria-hidden="true">+</span>
-        </figure>
+          <span class="hero-star">✳</span>
+        </div>
         <div class="hero-content">
           <p class="eyebrow hero-label"><span></span> WEB DESIGNER &amp; FRONTEND DEVELOPER</p>
           <h1 class="display hero-title" id="hero-title"><span class="hero-line">DESIGNING</span> <span class="hero-line">DIGITAL</span> <span class="hero-line accent">EXPERIENCES.</span></h1>
@@ -53,13 +58,36 @@
         </div>
         <a class="scroll-link inline-flex items-center" href="#about"><span class="scroll-icon"><i data-lucide="arrow-down"></i></span> Scroll to explore</a>
       </div>
-      <div class="role-strip" role="region" aria-label="Professional roles">
-        <div class="role-window">
-          <div class="role-track">
-            <div class="wrap role-inner flex flex-wrap items-center justify-between"><span>UI/UX DESIGNER</span><b aria-hidden="true">✳</b><span>WEB DESIGNER</span><b aria-hidden="true">✳</b><span>FRONTEND DEVELOPER</span><b aria-hidden="true">✳</b><span>WORDPRESS DEVELOPER</span><b class="role-end-mark" aria-hidden="true">✳</b></div>
-          </div>
+    </section>
+    <div class="role-strip" role="region" aria-label="Professional roles">
+      <div class="role-band band-white" aria-hidden="true"><div class="band-track"><div class="band-set"><span>Responsive Design</span><b>✳</b><span>React &amp; Next.js</span><b>✳</b><span>Tailwind CSS</span><b>✳</b><span>GSAP Animation</span><b>✳</b><span>Figma to Code</span><b>✳</b></div><div class="band-set"><span>Responsive Design</span><b>✳</b><span>React &amp; Next.js</span><b>✳</b><span>Tailwind CSS</span><b>✳</b><span>GSAP Animation</span><b>✳</b><span>Figma to Code</span><b>✳</b></div></div></div>
+      <div class="role-band band-lime role-window">
+        <div class="role-track">
+          <div class="role-inner"><span>UI/UX Designer</span><b aria-hidden="true">✳</b><span>Web Designer</span><b aria-hidden="true">✳</b><span>Frontend Developer</span><b aria-hidden="true">✳</b><span>WordPress Developer</span><b aria-hidden="true">✳</b></div>
         </div>
-        <button class="role-pause" type="button" aria-label="Pause role animation" hidden><span aria-hidden="true"></span></button>
+      </div>
+      <button class="role-pause" type="button" aria-label="Pause role animation" hidden><span aria-hidden="true"></span></button>
+    </div>
+    <section class="section lab" id="lab" aria-labelledby="lab-title">
+      <div class="wrap lab-grid grid">
+        <div class="lab-copy" data-reveal>
+          <p class="eyebrow section-label">CREATIVE LAB</p>
+          <h2 class="display section-title" id="lab-title">DESIGN IN<br><em>DEPTH.</em></h2>
+          <p class="section-copy">Beyond layouts, I experiment with motion, WebGL and interactive visuals to give interfaces depth and personality — always balanced with performance and accessibility.</p>
+          <ul class="lab-points">
+            <li><b>01</b> Scroll-driven motion with GSAP</li>
+            <li><b>02</b> Real-time 3D with Three.js</li>
+            <li><b>03</b> Interactive, responsive UI details</li>
+          </ul>
+        </div>
+      <figure class="hero-visual lab-visual" aria-label="Abstract electric-lime wireframe sculpture">
+        <div class="hero-stage">
+          <img src="assets/wireform-700.jpg" srcset="assets/wireform-700.jpg 700w, assets/wireform-1100.jpg 1100w" sizes="(max-width: 420px) 80vw, (max-width: 760px) 375px, (max-width: 1320px) 50vw, 660px" width="1100" height="1100" alt="" fetchpriority="high">
+          <div class="hero-canvas" aria-hidden="true"></div>
+        </div>
+        <button class="visual-panel visual-toggle" type="button" aria-pressed="false" hidden><span class="panel-icon" aria-hidden="true"><i data-lucide="box"></i></span><span><strong>Wireframe study</strong><small>Switch to live 3D</small></span></button>
+        <span class="visual-cross" aria-hidden="true">+</span>
+      </figure>
       </div>
     </section>
     <section class="section about wrap" id="about" aria-labelledby="about-title">
@@ -76,11 +104,12 @@
       </div>
       <figure class="profile-frame" data-reveal>
         <div class="profile-grid">
-          <div class="profile-shapes" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img class="profile-photo" src="assets/profile.jpg" width="520" height="1156" alt="Portrait of the designer in a navy blazer" loading="lazy" decoding="async">
+          <span class="profile-glow" aria-hidden="true"></span>
+          <span class="profile-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="profile-tag tag-ui">UI Design</span><span class="profile-tag tag-dev">Frontend</span><span class="profile-tag tag-wp">WordPress</span>
-          <figcaption>Profile image placeholder</figcaption>
         </div>
-        <div class="profile-stat"><strong>3.5<span>+</span></strong><span>YEARS OF<br>EXPERIENCE</span></div>
+        <div class="profile-stat"><strong>3<span>+</span></strong><span>YEARS OF<br>EXPERIENCE</span></div>
       </figure>
     </section>
     <section class="section work" id="projects" aria-labelledby="work-title">
@@ -90,7 +119,7 @@
           <p class="section-copy">Selected projects I contributed to, with a focus on web design and frontend implementation.</p>
         </div>
         <div id="work-list" class="work-list"></div>
-        <noscript><p>Saawahi IT Solution · InfyVcard · ClassCare · Bimla Stone · Bitint</p></noscript>
+        <noscript><p>Saawahi IT Solution · InfyVcard · School Management Software · Bimla Stone · Bitint</p></noscript>
       </div>
     </section>
     <section class="section skills wrap" id="skills" aria-labelledby="skills-title">
@@ -98,15 +127,15 @@
         <div><p class="eyebrow section-label">MY TOOLKIT</p><h2 class="display section-title" id="skills-title">SKILLS &amp; <em>EXPERTISE.</em></h2></div>
       </div>
       <div class="skills-grid grid">
-        <article class="skill-card" data-reveal data-tilt><i data-lucide="code-xml"></i><h3>Frontend</h3><ul class="tags flex flex-wrap"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bootstrap</li><li>Tailwind CSS</li><li>SCSS</li></ul></article>
-        <article class="skill-card" data-reveal data-tilt><i data-lucide="orbit"></i><h3>Animation</h3><ul class="tags flex flex-wrap"><li>GSAP</li><li>ScrollTrigger</li><li>Three.js</li></ul></article>
-        <article class="skill-card" data-reveal data-tilt><i data-lucide="blocks"></i><h3>CMS</h3><ul class="tags flex flex-wrap"><li>WordPress</li><li>ACF</li><li>Contact Form 7</li></ul></article>
-        <article class="skill-card" data-reveal data-tilt><i data-lucide="figma"></i><h3>Design</h3><ul class="tags flex flex-wrap"><li>UI Design</li><li>Responsive Web Design</li><li>Landing Page Design</li><li>Website Optimization</li></ul></article>
+        <article class="skill-card" data-reveal data-tilt><span class="skill-arrow" aria-hidden="true"><i data-lucide="move-up-right"></i></span><i data-lucide="code-xml"></i><h3>Frontend</h3><ul class="tags flex flex-wrap"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bootstrap</li><li>Tailwind CSS</li><li>SCSS</li></ul></article>
+        <article class="skill-card" data-reveal data-tilt><span class="skill-arrow" aria-hidden="true"><i data-lucide="move-up-right"></i></span><i data-lucide="orbit"></i><h3>Animation</h3><ul class="tags flex flex-wrap"><li>GSAP</li><li>ScrollTrigger</li><li>Three.js</li></ul></article>
+        <article class="skill-card" data-reveal data-tilt><span class="skill-arrow" aria-hidden="true"><i data-lucide="move-up-right"></i></span><i data-lucide="blocks"></i><h3>CMS</h3><ul class="tags flex flex-wrap"><li>WordPress</li><li>ACF</li><li>Contact Form 7</li></ul></article>
+        <article class="skill-card" data-reveal data-tilt><span class="skill-arrow" aria-hidden="true"><i data-lucide="move-up-right"></i></span><i data-lucide="figma"></i><h3>Design</h3><ul class="tags flex flex-wrap"><li>UI Design</li><li>Responsive Web Design</li><li>Landing Page Design</li><li>Website Optimization</li></ul></article>
       </div>
     </section>
     <section class="section experience" id="experience" aria-labelledby="experience-title">
       <div class="wrap experience-grid grid">
-        <div data-reveal><p class="eyebrow section-label">EXPERIENCE</p><h2 class="display section-title" id="experience-title">MY PROFESSIONAL<br><em>JOURNEY.</em></h2><p class="section-copy">3.5+ years of professional experience in web design and frontend development.</p></div>
+        <div data-reveal><p class="eyebrow section-label">EXPERIENCE</p><h2 class="display section-title" id="experience-title">MY PROFESSIONAL<br><em>JOURNEY.</em></h2><p class="section-copy">3+ years of professional experience in web design and frontend development.</p></div>
         <ol class="timeline">
           <li data-reveal><span class="timeline-dot"></span><h3>Web Design &amp; Frontend Development</h3><p>Designed websites and implemented responsive interfaces for SaaS products and businesses.</p></li>
           <li data-reveal><span class="timeline-dot"></span><h3>WordPress Development</h3><p>Built WordPress websites and integrated editable layouts with Advanced Custom Fields.</p></li>
@@ -126,28 +155,29 @@
             <a data-contact="linkedin"><i data-lucide="linkedin"></i> LinkedIn</a>
             <a data-contact="github"><i data-lucide="github"></i> GitHub</a>
           </div>
-          <a class="button button-outline" data-contact="resume" download><i data-lucide="download"></i><span>Download Résumé</span></a>
+          <a class="button button-outline" data-contact="resume" download="Gunjan_Borad_Resume.pdf"><i data-lucide="download"></i><span>Download Résumé</span></a>
           <p class="contact-note" id="contact-note"></p>
         </div>
-        <form class="contact-form" data-reveal aria-labelledby="form-title">
+        <form class="contact-form" data-reveal aria-labelledby="form-title" novalidate>
           <h3 id="form-title">Tell me about your project</h3>
-          <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Jane Smith">
-          <label for="email">Your email</label><input id="email" name="email" autocomplete="email" type="email" required maxlength="254" placeholder="jane@example.com">
-          <label for="message">Your message</label><textarea id="message" name="message" required maxlength="2500" rows="4" placeholder="What are you working on?"></textarea>
-          <button type="submit" class="button button-primary magnetic"><span>Prepare Email</span><i data-lucide="mail"></i></button>
-          <p class="form-status" role="status">Opens a draft in your email app. No message is sent automatically.</p>
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Jane Smith" aria-describedby="name-error"><p class="field-error" id="name-error"></p></div>
+          <div class="field"><label for="email">Your email</label><input id="email" name="email" autocomplete="email" type="email" required maxlength="254" placeholder="jane@example.com" aria-describedby="email-error"><p class="field-error" id="email-error"></p></div>
+          <div class="field"><label for="message">Your message</label><textarea id="message" name="message" required minlength="10" maxlength="2500" rows="4" placeholder="What are you working on?" aria-describedby="message-error"></textarea><p class="field-error" id="message-error"></p></div>
+          <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="button button-primary magnetic"><span>Send Message</span><i data-lucide="send"></i></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner flex flex-wrap items-center justify-between">
-      <a class="brand inline-flex items-center" href="#home" aria-label="Interform home"><span class="brand-mark" aria-hidden="true"></span><span data-identity="brand">INTERFORM<span class="accent">.</span></span></a>
+      <a class="brand inline-flex items-center" href="#home" aria-label="Gunjan Borad home"><span class="brand-mark" aria-hidden="true"></span><span data-identity="brand">GUNJAN BORAD<span class="accent">.</span></span></a>
       <nav aria-label="Footer navigation" class="flex flex-wrap"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
       <div class="footer-social flex"><a data-contact="linkedin">LinkedIn</a><a data-contact="github">GitHub</a></div>
       <a class="back-top" href="#home">Back to top <i data-lucide="arrow-up"></i></a>
     </div>
-    <div class="wrap footer-bottom"><small>© <span id="year">2026</span> <span data-identity="brand">Interform</span></small></div>
+    <div class="wrap footer-bottom"><small>© <span id="year">2026</span> <span data-identity="brand">Gunjan Borad</span></small></div>
   </footer>
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-inner">
