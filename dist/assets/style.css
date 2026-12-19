@@ -628,3 +628,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
 .form-status[data-state="success"] { color: #c6ff3d; }
 .form-status[data-state="error"] { color: #ff7a87; }
 .form-status a { color: inherit; text-decoration: underline; }
+/* Footer banner */
+.footer-banner { position: relative; margin: 0; overflow: hidden; background: #0d0e13; }
+.footer-banner-media { position: relative; overflow: hidden; will-change: clip-path; }
+.footer-banner-media img { display: block; width: 100%; height: auto; transform-origin: 50% 70%; will-change: transform; }
+.footer-banner::before { content: ""; position: absolute; inset: 0 0 auto; height: 22%; z-index: 2; pointer-events: none; background: linear-gradient(#0d0e13, #0d0e1300); }
+.footer-banner-shine { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 38%, #c6ff3d1f 46%, #ffffff2e 50%, #c6ff3d1f 54%, transparent 62%) no-repeat; background-size: 60% 100%; background-position: -120% 0; animation: footer-shine 7s cubic-bezier(.55, 0, .25, 1) 1.5s infinite; }
+@keyframes footer-shine { 0% { background-position: -120% 0; } 45%, 100% { background-position: 260% 0; } }
+@media (prefers-reduced-motion: reduce) { .footer-banner-shine { animation: none; display: none; } }
+.footer-banner::before { content: none; }
+.footer-banner-media img { transform-origin: 50% 0%; }

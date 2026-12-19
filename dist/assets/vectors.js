@@ -462,6 +462,36 @@ function addHost(parent, className) {
   return host;
 }
 
+
+function mountFooterBanner(usePointer) {
+  const banner = document.querySelector('.footer-banner');
+  if (!banner) return () => {};
+  const media = banner.querySelector('.footer-banner-media');
+  const img = media.querySelector('img');
+  const tween = gsap.timeline({
+    scrollTrigger: { trigger: banner, start: 'top bottom', end: 'bottom bottom', scrub: 0.8 },
+  })
+    .fromTo(media, { clipPath: 'inset(0% 6% 0% 6% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none' }, 0)
+    .fromTo(img, { scale: 1.1, opacity: 0.35 }, { scale: 1.02, opacity: 1, ease: 'none' }, 0);
+  let onMove = null;
+  if (usePointer) {
+    const toX = gsap.quickTo(img, 'x', { duration: 0.9, ease: 'power3.out' });
+    onMove = (event) => {
+      const box = banner.getBoundingClientRect();
+      toX(((event.clientX - box.left) / box.width - 0.5) * -14);
+      
+    };
+    banner.addEventListener('pointermove', onMove, { passive: true });
+    banner.addEventListener('pointerleave', () => toX(0));
+  }
+  return () => {
+    tween.scrollTrigger?.kill();
+    tween.kill();
+    if (onMove) banner.removeEventListener('pointermove', onMove);
+    gsap.set([media, img], { clearProps: 'all' });
+  };
+}
+
 export function mount(usePointer) {
   const hosts = [];
   const cleanups = [];
@@ -470,6 +500,7 @@ export function mount(usePointer) {
   });
 
   cleanups.push(mountCardStack());
+  cleanups.push(mountFooterBanner(usePointer));
   const spiralHost = addHost(document.querySelector('.profile-frame'), 'glass-spiral');
   const ribbonHost = addHost(document.querySelector('.skills'), 'glass-ribbon');
   if (spiralHost) {
